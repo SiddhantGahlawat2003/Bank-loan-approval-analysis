@@ -1,0 +1,2 @@
+CREATE DATABASE IF NOT EXISTS bank_loan_analytics
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;

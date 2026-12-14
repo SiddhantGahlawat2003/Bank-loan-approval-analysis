@@ -1,0 +1,37 @@
+name: Offline source QA
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Check publication files before installing dependencies
+        run: python .github/check_publication.py
+      - name: Install test dependencies
+        run: |
+          grep -v '^pywinpty==' requirements.txt > "$RUNNER_TEMP/linux.txt"
+          python -m pip install --only-binary=:all: -r "$RUNNER_TEMP/linux.txt"
+          python -m pip check
+      - name: Source checks and offline synthetic fixtures
+        env:
+          PIP_NO_INDEX: "1"
+          PYTHONNOUSERSITE: "1"
+        run: |
+          test ! -f .env
+          test -z "$(git ls-files data models powerbi assets/screenshots | grep -v '/.gitkeep$')"
+          python -m ruff check src scripts dashboard tests
+          python -m compileall -q src scripts dashboard tests
+          python -m pytest -q tests/test_project.py tests/test_feature_engineering.py tests/test_model_training.py tests/test_final_evaluation.py
+

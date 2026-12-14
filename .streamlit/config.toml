@@ -1,0 +1,30 @@
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+enableStaticServing = false
+enableXsrfProtection = true
+enableCORS = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#00786F"
+backgroundColor = "#F2F6FA"
+secondaryBackgroundColor = "#E6EFF5"
+textColor = "#112D48"
+baseRadius = "medium"
+
+[theme.sidebar]
+backgroundColor = "#0D253E"
+secondaryBackgroundColor = "#1A3A55"
+textColor = "#F0F7FF"
+primaryColor = "#53DDC3"
+
